@@ -23,7 +23,7 @@ jobs:
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
       - run: terraform init -backend=false -input=false
         working-directory: infra
-      - uses: r-morato/tfcap@v0  # pin to a commit SHA in production
+      - uses: r-morato/tfcap@c1822e81a8b741e4d16390e56d19e56237a8b628 # v0.4.1
         with:
           working-directory: infra
 
@@ -44,7 +44,7 @@ jobs:
       - run: terraform init -backend=false -input=false
         working-directory: infra
       - id: tfcap
-        uses: r-morato/tfcap@v0
+        uses: r-morato/tfcap@c1822e81a8b741e4d16390e56d19e56237a8b628 # v0.4.1
         with:
           working-directory: infra
           mode: approve-prepare
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref }}
-      - uses: r-morato/tfcap@v0
+      - uses: r-morato/tfcap@c1822e81a8b741e4d16390e56d19e56237a8b628 # v0.4.1
         with:
           working-directory: infra
           mode: approve-commit
